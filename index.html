@@ -918,7 +918,7 @@ function edAddUrl(){syncEd();const u=$('galUrl').value.trim();if(!safeImg(u)){al
 function edDelImg(i){syncEd();ed.images.splice(i,1);aRender()}
 function edUpGal(ev){syncEd();const fs=[...ev.target.files];if(!fs.length)return;let n=fs.length;fs.forEach(f=>readImg(f,900,async u=>{const url=await putImage(u,'products');if(url)ed.images.push(url);if(--n===0)aRender()}))}
 async function edSave(){syncEd();ed.name=ed.name.trim();ed.price=Number(ed.price)||0;ed.old=Number(ed.old)||0;
- if(!ed.name||!ed.price||!ed.image){alert('عمر الاسم والثمن والصورة الرئيسية.');return}
+ if(!ed.name||!ed.price||!ed.image){alert('name='+ed.name+' / price='+ed.price+' / image='+ed.image);alert('عمر الاسم والثمن والصورة الرئيسية.');return}
  const r=await sbWriteProduct(ed,ed.id||0);
  if(r.error||!r.data||!r.data.length){alert('ما قدرناش نحفظو المنتج: '+(r.error?r.error.message:'ما عندكش صلاحية الكتابة.'));return}
  ed=null;await loadAdminData();aGo('products');toast('تم حفظ المنتج ✓')}
